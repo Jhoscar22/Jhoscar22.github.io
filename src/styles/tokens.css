@@ -15,6 +15,7 @@
     --card-shadow-offset: 6px;
     --button-shadow-offset: 3px;
     --header-height: 6.5rem;
+    --gutter: var(--space-lg);  /* 24px on phones */
     --space-3xs: 0.125rem; /* 2px */
     --space-2xs: 0.25rem;  /* 4px */
     --space-xs:  0.5rem;   /* 8px */
@@ -29,5 +30,6 @@
 @media (min-width: 40rem) {
     :root {
         --header-height: 4rem;
+        --gutter: var(--space-2xl); /* 48px on wider screens */
     }
 }

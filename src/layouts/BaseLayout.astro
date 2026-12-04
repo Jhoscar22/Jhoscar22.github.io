@@ -25,12 +25,14 @@ const { title, description } = Astro.props;
         <Font cssVariable="--font-jetbrains-mono" />
     </head>
     <body>
-        <a href="#main" class="skip-link">Skip to content</a>
-        <SiteHeader/>
+        <a href="#main" class="skip-link">
+            Skip to content
+        </a>
+        <SiteHeader />
         <main id="main" class="container">
-            <slot/>
+            <slot />
         </main>
-        <SiteFooter/>
+        <SiteFooter />
     </body>
 </html>
 
@@ -38,7 +40,7 @@ const { title, description } = Astro.props;
     .skip-link {
         background-color: var(--color-surface);
         position: absolute;
-        top:  0rem;
+        top: 0rem;
         left: 0;
         transform: translateY(-120%);
         padding: var(--space-sm);
@@ -47,5 +49,9 @@ const { title, description } = Astro.props;
 
     .skip-link:focus {
         transform: translateY(0);
+    }
+
+    .skip-link:focus-visible {
+        outline-offset: 0;
     }
 </style>
