@@ -1,6 +1,8 @@
 ---
 import { Font } from "astro:assets";
 import "../styles/global.css";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 
 interface Props {
     title: string;
@@ -23,9 +25,27 @@ const { title, description } = Astro.props;
         <Font cssVariable="--font-jetbrains-mono" />
     </head>
     <body>
-        <a href="#main">Skip to content</a>
-        <main id="main">
+        <a href="#main" class="skip-link">Skip to content</a>
+        <SiteHeader/>
+        <main id="main" class="container">
             <slot/>
         </main>
+        <SiteFooter/>
     </body>
 </html>
+
+<style>
+    .skip-link {
+        background-color: var(--color-surface);
+        position: absolute;
+        top:  0rem;
+        left: 0;
+        transform: translateY(-120%);
+        padding: var(--space-sm);
+        z-index: 20;
+    }
+
+    .skip-link:focus {
+        transform: translateY(0);
+    }
+</style>
