@@ -1,0 +1,31 @@
+---
+import { Font } from "astro:assets";
+import "../styles/global.css";
+
+interface Props {
+    title: string;
+    description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <Font cssVariable="--font-space-grotesk" preload />
+        <Font cssVariable="--font-inter" preload />
+        <Font cssVariable="--font-jetbrains-mono" />
+    </head>
+    <body>
+        <a href="#main">Skip to content</a>
+        <main id="main">
+            <slot/>
+        </main>
+    </body>
+</html>
