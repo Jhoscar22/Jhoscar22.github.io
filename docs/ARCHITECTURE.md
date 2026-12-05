@@ -9,15 +9,19 @@ The site is built with [Astro](https://astro.build). At build time (`npm run bui
 ## Folder structure
 
 ```
-astro.config.mjs        Astro config: font families (Fonts API)
+astro.config.mjs        Astro config: site URL, i18n routing, font families (Fonts API)
 src/
   pages/
-    index.astro         Home page (/). Every file in pages/ becomes a URL.
+    index.astro         English home (/). Every file in pages/ becomes a URL.
+    es/index.astro      Spanish home (/es/)
   layouts/
     BaseLayout.astro    The HTML document every page shares
   components/
-    SiteHeader.astro    Sticky header: brand + main navigation
+    HomePage.astro      Home page content, rendered by both language routes
+    SiteHeader.astro    Sticky header: brand, language switch, main navigation
     SiteFooter.astro    Copyright + external links
+  i18n/
+    ui.ts               Interface strings per language and i18n helpers
   styles/
     tokens.css          Design tokens (CSS custom properties)
     global.css          Site-wide base rules and shared utilities
@@ -27,23 +31,39 @@ docs/                   This documentation
 
 ## How a page is built
 
-A page only provides its content. It wraps that content in `BaseLayout` and passes a `title` and a `description`:
+A route file in `pages/` only picks the language and renders a page component, so both languages share one implementation:
 
 ```astro
-<BaseLayout title="…" description="…">
+<HomePage lang="es" />
+```
+
+The page component wraps its content in `BaseLayout` and passes the language, a `title` and a `description`:
+
+```astro
+<BaseLayout lang={lang} title={t("meta.title")} description={t("meta.description")}>
   …page content…
 </BaseLayout>
 ```
 
 `BaseLayout` renders the whole document around it:
 
-1. `<head>`: charset, viewport, `<title>`, meta description, favicon, fonts.
+1. `<html lang>` set to the page's language, and a `<head>` with charset, viewport, `<title>`, meta description, `hreflang` alternates, favicon and fonts.
 2. A **skip link** ("Skip to content") as the first focusable element.
-3. `SiteHeader`.
+3. `SiteHeader`, which receives the language.
 4. `<main id="main" class="container">`, where the page content goes (`<slot />`).
 5. `SiteFooter`.
 
 `BaseLayout` also imports `global.css`, so every page that uses the layout gets the base styles.
+
+## Languages
+
+English is served at `/` and Spanish at `/es/` (Astro i18n routing, `prefixDefaultLocale: false`). Paths are the same in both languages after the prefix, and section ids (`#work`, `#about`…) stay in English in both.
+
+- **Interface strings** live in `src/i18n/ui.ts`. The English object defines the keys; the Spanish one is typed `Record<keyof typeof en, string>`, so a missing translation is a type error. `Lang` (`"en" | "es"`) is derived from the dictionary. `useTranslations(lang)` returns `t(key)`.
+- **`pathWithoutLocale(pathname)`** returns the current path without the `/es` prefix. The layout and the header use it to link to the same page in the other language.
+- **URLs** come from Astro's `astro:i18n` helpers: `getRelativeLocaleUrl` for links people click (works locally and in production), `getAbsoluteLocaleUrl` only for the `hreflang` tags, which need the full domain (`site` in `astro.config.mjs`).
+- **`hreflang` alternates** in the `<head>` (`en`, `es`, `x-default` → English) tell search engines which URL serves each language.
+- **Type checking:** `npm run dev` and `npm run build` don't check types. `npm run check` (`astro check`) does, including `.astro` files.
 
 ## Styles
 
@@ -84,7 +104,10 @@ On a wide screen, `(100% - --container-max) / 2` is the leftover space on each s
 ### Header behavior
 
 - Sticky at the top, with an opaque background so content scrolling under it stays hidden.
-- On phones it wraps into two rows (brand, then navigation spread across the width). From 40rem it is a single row. `--header-height` changes with it.
+- Laid out with CSS Grid and named areas. Phones: `"brand switch" / "nav nav"` (name and language switch on the first row, navigation spread across the second). From 40rem: one row, `"brand nav switch"`. `--header-height` changes with it.
+- The brand uses `justify-self: start` so its link (and click area) is only as wide as the name.
+- Navigation links don't wrap (`white-space: nowrap`); the list itself may wrap to a second row on very narrow screens, so Spanish labels never cause horizontal scrolling.
+- The **language switch** is two links (EN / ES) to the current page in each language, grouped with a translated `aria-label`. Each link has `lang`, `hreflang` and a full-name `aria-label` ("English", "Español"). The current language carries `aria-current="true"`, and the filled style is selected from that same attribute.
 - Links change to the accent color on hover, only on devices that support hover (`@media (hover: hover)`), so touch screens don't keep a stuck hover color.
 
 ## Fonts
