@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { useTranslations, type Lang } from "../i18n/ui";
+
+interface Props {
+    lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const t = useTranslations(lang);
+---
+
+<BaseLayout title={t("meta.title")} description={t("meta.description")}><h1>Astro</h1></BaseLayout>

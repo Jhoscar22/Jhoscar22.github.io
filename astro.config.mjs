@@ -22,5 +22,13 @@ export default defineConfig({
         weights: ["500 700"],
         styles: ["normal"],
         fallbacks: ["monospace"],
-    }]
+    }],
+    site: "https://jhoscar22.github.io",
+    i18n: {
+        locales: ["en", "es"],
+        defaultLocale: "en",
+        routing: {
+            prefixDefaultLocale: false
+        },
+    }
 });
