@@ -24,6 +24,16 @@ Newest decisions go at the end of their section. When a decision changes, edit t
 
 **No automatic redirect by browser language.** It surprises users and crawlers, and on a static host it could only be done with JavaScript. A visible EN/ES switch links to the equivalent page instead.
 
+**Interface strings live in a typed dictionary, with the keys derived from the English object.** The English object is the single source of truth: adding a key there makes TypeScript demand the Spanish translation (`Record<keyof typeof en, string>`), and `npm run check` fails until it exists. The language type is derived the same way, so an unsupported language is a compile error instead of a runtime check. *Considered:* a separately written union type of keys (two places to update, free to drift).
+
+**Both language routes render one page component.** `pages/index.astro` and `pages/es/index.astro` only pass `lang` to `HomePage`, so content and layout fixes apply to both languages at once. *Considered:* duplicating each page per language.
+
+**The language switch is a pair of links, not a form control.** Changing language changes the URL, and navigation is what links are for: they work without JavaScript, search engines follow them, they can be opened in a new tab, and screen readers announce them as links. *Considered:*
+- **Radio buttons:** need JavaScript to navigate, and arrow keys would change the selection (and the page) on every press.
+- **A toggle switch (checkbox):** implies an on/off setting on the same page.
+
+**Paths and section ids are the same in both languages** (only the `/es` prefix differs). Linking to "this page in the other language" is a string operation, and in-page anchors don't need translating.
+
 ## Minesweeper integration
 
 **Import the game's `mount()` through a git dependency pinned to a release tag.** `mount(root)` was designed for this: it builds the game inside any element and returns a cleanup function. Pinning a tag makes every upgrade a deliberate change. The game needs a library build first (Minesweeper M5.5). *Considered:*
@@ -61,6 +71,10 @@ Newest decisions go at the end of their section. When a decision changes, edit t
 **Navigation links are spaced with `gap` only, with no horizontal padding.** Every focus outline then has the same shape, and the first and last words line up exactly with the container edges, with no special case. Vertical padding keeps the tap area tall. *Considered:* horizontal padding plus `li:last-child` to remove it from the last link (that link's focus outline looks different); a negative margin on the list (works, but harder to read).
 
 **Hover colors apply only on devices that can hover** (`@media (hover: hover)`). Touch screens emulate hover on tap, which would leave a link stuck in its hover color. Keyboard users get the `:focus-visible` outline instead.
+
+**The header uses CSS Grid with named areas, and its HTML order is brand → language switch → navigation.** Grid places the switch next to the name on phones and after the navigation on wide screens without changing the HTML. Keyboard focus follows the HTML, so it matches the visual order on phones and differs on wide screens (switch before navigation). *Considered:* HTML order matching wide screens (mismatch on phones instead); flexbox with `order` (same focus trade-off, harder to read than a map of areas).
+
+**Navigation labels never break, and the list may wrap on very narrow screens.** Spanish labels are about 20–30% longer than English ones. At 320px (the WCAG reflow width) the list drops a link to a second row instead of overflowing the page.
 
 ## Workflow
 
