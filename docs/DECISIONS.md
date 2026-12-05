@@ -34,6 +34,34 @@ Newest decisions go at the end of their section. When a decision changes, edit t
 
 **The game stays in English in phase 1.** Translating its interface is planned for later.
 
+## Styling
+
+**Design tokens are named by role, not by value** (`--color-accent`, not `--teal`). A role name stays true when the value changes, for example in a future dark theme. *Considered:* naming tokens after their color (the name becomes wrong the first time the value changes).
+
+**A value that depends on screen size is one token whose value changes in a media query** (`--header-height`, `--gutter`). Every rule that uses it adapts automatically. *Considered:* one token per screen size (every consumer must pick one and repeat the media query; forgetting one breaks silently).
+
+**Spacing, sizes and breakpoints use `rem`.** They follow the font size the user sets in the browser, so larger text gets proportionally larger spacing and the layout switches earlier when text would no longer fit. *Considered:* `px` (ignores the user's setting); fluid `clamp()` values (useful later for hero type and section spacing, unnecessary now).
+
+**Mobile first, one breakpoint at 40rem.** Base rules target phones; `min-width` media queries at the end of each stylesheet add the wide-screen changes, so they win the cascade by source order.
+
+**Component styles live in the component.** Astro scopes them, so they can't leak. `global.css` only holds base rules and shared utilities such as `.container`. Inline `style` attributes are not used. *Considered:* component rules in `global.css` (a `nav` rule there would also style any future `nav`).
+
+**One layout grid: `.container` aligns content with padding, not with `max-width`.** Its side padding is computed so the content sits in a centered column of at most `--container-max`, plus the gutter. The element itself stays full width, so a header or footer can use `.container` directly and keep a full-width background and border, with no extra wrapper element. *Considered:*
+- **`max-width` + `margin-inline: auto`** (the classic container): simplest to read, but the background and borders shrink with the content, so full-width bars need an inner wrapper `div`.
+- **Tuning each component's padding separately:** edges drift apart.
+
+**Fonts are self-hosted through the Astro Fonts API.** Astro downloads the files at build time and serves them from the site, with preload links and size-matched fallbacks that reduce layout shift. Visitors' browsers never contact a third party, so their IP addresses are not sent to Google (a GDPR concern in the EU). *Considered:* a Google Fonts `<link>` (an extra connection to another server on every visit and the privacy issue above).
+
+## Header and navigation
+
+**The header is sticky, and on phones it wraps into two rows** (brand, then navigation). All four links stay visible without JavaScript. *Considered:*
+- **A hamburger menu:** a compact header, but it needs JavaScript, `aria-expanded` and focus management, and hides navigation behind a tap. Too much for four links.
+- **A non-sticky header on phones:** it saves screen space while reading. It remains a one-line change if the two-row sticky header feels heavy on real devices.
+
+**Navigation links are spaced with `gap` only, with no horizontal padding.** Every focus outline then has the same shape, and the first and last words line up exactly with the container edges, with no special case. Vertical padding keeps the tap area tall. *Considered:* horizontal padding plus `li:last-child` to remove it from the last link (that link's focus outline looks different); a negative margin on the list (works, but harder to read).
+
+**Hover colors apply only on devices that can hover** (`@media (hover: hover)`). Touch screens emulate hover on tap, which would leave a link stuck in its hover color. Keyboard users get the `:focus-visible` outline instead.
+
 ## Workflow
 
 **Every milestone happens on its own branch and reaches `main` through a pull request.** GitHub Pages publishes `main`, so `main` must always be ready to be seen. A branch keeps unfinished work out of the live site and gets reviewed before merging.

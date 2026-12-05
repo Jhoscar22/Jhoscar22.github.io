@@ -1,0 +1,48 @@
+<footer class="container">
+    <p>© 2026 Oscar Valdés</p>
+    <ul>
+        <li>
+            <a href="https://github.com/Jhoscar22">GitHub</a>
+        </li>
+        <li>
+            <a href="https://www.linkedin.com/in/oscar-valdes22/">LinkedIn</a>
+        </li>
+    </ul>
+</footer>
+
+<style>
+    footer {
+        display: flex;
+        padding-block: var(--space-md);
+        justify-content: space-between;
+        align-items: center;
+        border-top: var(--control-border-width) solid var(--color-ink);
+        flex-wrap: wrap;
+        gap: var(--space-md) var(--space-lg);
+    }
+
+    p {
+        margin: 0;
+    }
+
+    ul {
+        list-style: none;
+        display: flex;
+        gap: var(--space-lg);
+        margin: 0;
+        padding: 0;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+        padding-block: var(--space-xs);
+    }
+
+    @media (hover: hover) {
+        a:hover {
+            color: var(--color-accent);
+        }
+    }
+
+</style>

@@ -2,7 +2,7 @@
 
 Oscar Valdés's portfolio: a bilingual (English / Spanish) site where projects can be played inside the page.
 
-**Status:** in progress (milestone M0, setup). Not live yet.
+**Status:** in progress (milestone M1, layout and design tokens). Not live yet.
 
 ## Stack
 
@@ -10,7 +10,7 @@ Oscar Valdés's portfolio: a bilingual (English / Spanish) site where projects c
 
 ## Run it locally
 
-Prerequisite: Node.js at the version required in `package.json` (`engines`).
+Prerequisite: Node.js at the version in [`.node-version`](.node-version). Version managers such as [fnm](https://github.com/Schniz/fnm) read that file and switch automatically.
 
 ```sh
 npm ci
@@ -27,4 +27,5 @@ Then open the address it prints (usually http://localhost:4321).
 
 ## Documentation
 
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): how the site is put together (structure, layout, styles, fonts, accessibility).
 - [`docs/DECISIONS.md`](docs/DECISIONS.md): what was decided, why, and what was considered instead.
