@@ -11,4 +11,4 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<BaseLayout title={t("meta.title")} description={t("meta.description")}><h1>Astro</h1></BaseLayout>
+<BaseLayout lang={lang} title={t("meta.title")} description={t("meta.description")}><h1>Astro</h1></BaseLayout>

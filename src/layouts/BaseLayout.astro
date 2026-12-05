@@ -3,22 +3,31 @@ import { Font } from "astro:assets";
 import "../styles/global.css";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import type { Lang } from "../i18n/ui";
+import { pathWithoutLocale } from "../i18n/ui";
+import { getAbsoluteLocaleUrl } from "astro:i18n";
 
 interface Props {
     title: string;
     description: string;
+    lang: Lang;
 }
 
-const { title, description } = Astro.props;
+const { lang, title, description } = Astro.props;
+
+const path = pathWithoutLocale(Astro.url.pathname);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{title}</title>
         <meta name="description" content={description} />
+        <link rel="alternate" hreflang="en" href={getAbsoluteLocaleUrl("en", path)} />
+        <link rel="alternate" hreflang="es" href={getAbsoluteLocaleUrl("es", path)} />
+        <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl("en", path)} />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <Font cssVariable="--font-space-grotesk" preload />
         <Font cssVariable="--font-inter" preload />
@@ -28,7 +37,7 @@ const { title, description } = Astro.props;
         <a href="#main" class="skip-link">
             Skip to content
         </a>
-        <SiteHeader />
+        <SiteHeader lang={lang}/>
         <main id="main" class="container">
             <slot />
         </main>
