@@ -3,8 +3,7 @@ import { Font } from "astro:assets";
 import "../styles/global.css";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import type { Lang } from "../i18n/ui";
-import { pathWithoutLocale } from "../i18n/ui";
+import { pathWithoutLocale, type Lang } from "../i18n/ui";
 import { getAbsoluteLocaleUrl } from "astro:i18n";
 
 interface Props {

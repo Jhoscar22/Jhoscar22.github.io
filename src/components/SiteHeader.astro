@@ -27,14 +27,18 @@ const path = pathWithoutLocale(Astro.url.pathname);
             hreflang="en"
             aria-label="English"
             aria-current={lang === "en" ? "true" : undefined}
-        >EN</a>
+        >
+            EN
+        </a>
         <a
             href={getRelativeLocaleUrl("es", path)}
             lang="es"
             hreflang="es"
             aria-label="Español"
             aria-current={lang === "es" ? "true" : undefined}
-        >ES</a>
+        >
+            ES
+        </a>
     </div>
     <nav aria-label="Main">
         <ul>
@@ -112,6 +116,10 @@ const path = pathWithoutLocale(Astro.url.pathname);
         a:hover {
             color: var(--color-accent);
         }
+
+        .lang-switch a[aria-current="true"]:hover {
+            background-color: var(--color-accent);
+        }
     }
 
     @media (min-width: 40rem) {
@@ -147,9 +155,5 @@ const path = pathWithoutLocale(Astro.url.pathname);
     .lang-switch a[aria-current="true"] {
         background-color: var(--color-ink);
         color: var(--color-bg);
-    }
-
-    .lang-switch a[aria-current="true"]:hover {
-        background-color: var(--color-accent);
     }
 </style>
