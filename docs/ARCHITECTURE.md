@@ -18,6 +18,7 @@ src/
     BaseLayout.astro    The HTML document every page shares
   components/
     HomePage.astro      Home page content, rendered by both language routes
+    MinesweeperEmbed.astro  The playable Minesweeper, loaded when it nears the viewport
     SiteHeader.astro    Sticky header: brand, language switch, main navigation
     SiteFooter.astro    Copyright + external links
   i18n/
@@ -109,6 +110,19 @@ On a wide screen, `(100% - --container-max) / 2` is the leftover space on each s
 - Navigation links don't wrap (`white-space: nowrap`); the list itself may wrap to a second row on very narrow screens, so Spanish labels never cause horizontal scrolling.
 - The **language switch** is two links (EN / ES) to the current page in each language, grouped with a translated `aria-label`. Each link has `lang`, `hreflang` and a full-name `aria-label` ("English", "Español"). The current language carries `aria-current="true"`, and the filled style is selected from that same attribute.
 - Links change to the accent color on hover, only on devices that support hover (`@media (hover: hover)`), so touch screens don't keep a stuck hover color.
+
+## The embedded Minesweeper
+
+The game comes from its own repo as a git dependency pinned to a release tag (`"minesweeper": "github:Jhoscar22/Minesweeper#v1.1.1"`). Installing it runs the game's `prepare` script, which builds its library (`dist-lib/`: JS, CSS, type declarations); `allowScripts` in `package.json` approves that script for this exact version.
+
+`MinesweeperEmbed.astro`:
+
+- **CSS up front:** `import "minesweeper/style.css"` in the frontmatter, so the game never appears unstyled. Its styles are scoped under `.minesweeper` and don't leak into the site.
+- **JavaScript on demand:** a `<script>` watches the host element with an `IntersectionObserver` (`rootMargin: 200px`). When it nears the viewport, the observer disconnects and `await import("minesweeper")` downloads the game as a separate chunk, then `mount(host)` renders it. Visitors who never scroll that far never download it. `mount` runs in the browser, never in the frontmatter, because the frontmatter runs at build time where there is no `document`.
+- **No layout shift:** the host reserves space with `min-height` before the game loads.
+- **No JavaScript:** a `<noscript>` link points to the standalone game.
+- **No cleanup:** the page is static, so the game lives as long as the page; `mount`'s cleanup function would only matter with client-side page transitions.
+- The game adapts to the width it is given (container queries inside the library), and its interface stays in English in both languages for now.
 
 ## Fonts
 

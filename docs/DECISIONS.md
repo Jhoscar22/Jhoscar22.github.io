@@ -42,6 +42,10 @@ Newest decisions go at the end of their section. When a decision changes, edit t
 - **Git submodule:** constant friction (detached HEAD, extra CI setup).
 - **Copying the built files:** copies drift out of date.
 
+**The game's JavaScript loads only when it nears the viewport** (`IntersectionObserver` + dynamic `import()`), and its CSS loads with the page. Most of the home page doesn't need the game's code, so first load stays light; loading the small stylesheet up front avoids a flash of an unstyled game. *Considered:* a regular import (every visitor downloads the game); loading the CSS lazily too (unstyled flash).
+
+**Install scripts are approved per version (`allowScripts`).** The game's `prepare` script runs code on the machine that installs it, and newer npm versions skip unapproved install scripts silently, which would break the build in CI. Approvals are pinned to a version, so every upgrade is reviewed again.
+
 **The game stays in English in phase 1.** Translating its interface is planned for later.
 
 ## Styling
