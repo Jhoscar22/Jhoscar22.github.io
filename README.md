@@ -2,7 +2,7 @@
 
 Oscar Valdés's portfolio: a bilingual (English / Spanish) site where projects can be played inside the page.
 
-**Status:** in progress (milestone M2, English / Spanish versions). Not live yet.
+**Status:** in progress (milestone M3, playable Minesweeper). Not live yet.
 
 ## Stack
 
