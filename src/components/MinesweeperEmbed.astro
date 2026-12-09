@@ -1,0 +1,32 @@
+---
+import "minesweeper/style.css";
+---
+
+<div class="minesweeper-host" data-minesweeper>
+    <noscript>
+        <a href="https://jhoscar22.github.io/Minesweeper/">Play Minesweeper</a>
+    </noscript>
+</div>
+
+<script>
+    const host = document.querySelector<HTMLElement>("[data-minesweeper]");
+
+    if (host) {
+        const observer = new IntersectionObserver(
+            async (entries) => {
+                if (!entries.some((entry) => entry.isIntersecting)) return;
+                observer.disconnect();
+                const { mount } = await import("minesweeper");
+                mount(host);
+            },
+            { rootMargin: "200px" },
+        );
+        observer.observe(host);
+    }
+</script>
+
+<style>
+    .minesweeper-host {
+        min-height: 28rem;
+    }
+</style>

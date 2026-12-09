@@ -6,6 +6,7 @@ const en = {
     "meta.title": "Oscar Valdés · Frontend developer",
     "meta.description": "Portfolio of Oscar Valdés, a frontend developer who builds interactive things.",
     "lang.label": "Language",
+    "play.title": "You can play!",
 };
 
 const es: Record<keyof typeof en, string> = {
@@ -16,6 +17,7 @@ const es: Record<keyof typeof en, string> = {
     "meta.title": "Oscar Valdés · Desarrollador frontend",
     "meta.description": "Portafolio de Oscar Valdés, un desarrollador frontend que construye cosas interactivas.",
     "lang.label": "Idioma",
+    "play.title": "¡Puedes jugar!",
 };
 
 const ui = { en, es };
