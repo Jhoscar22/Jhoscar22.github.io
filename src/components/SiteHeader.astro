@@ -4,7 +4,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 
 interface Props {
     lang: Lang;
-}
+};
 
 const { lang } = Astro.props;
 
@@ -81,7 +81,7 @@ const path = pathWithoutLocale(Astro.url.pathname);
         padding-inline: 0;
         font-family: var(--font-space-grotesk);
         font-weight: 700;
-        font-size: 1.25rem;
+        font-size: var(--text-lg);
         white-space: nowrap; /* name never splits in two lines */
         justify-self: start;
     }
@@ -141,7 +141,7 @@ const path = pathWithoutLocale(Astro.url.pathname);
         border: var(--control-border-width) solid var(--color-ink);
         border-radius: var(--control-corner-radius);
         font-family: var(--font-jetbrains-mono);
-        font-size: 0.875rem;
+        font-size: var(--text-sm);
     }
 
     .lang-switch a {
