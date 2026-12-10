@@ -2,7 +2,7 @@
 import { useTranslations, type Lang } from "../i18n/ui";
 interface Props {
     lang: Lang;
-};
+}
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
@@ -11,11 +11,18 @@ const t = useTranslations(lang);
 <section class="hero container">
     <div class="hero-text">
         <p class="hero-role">{t("hero.role")}</p>
-        <h1>{t("hero.title")}</h1>
+        <h1>
+            {t("hero.title")}{" "}
+            <span class="highlight">{t("hero.titleEnd")}</span>
+        </h1>
         <p class="hero-intro">{t("hero.intro")}</p>
         <div class="hero-actions">
-            <a href="#play">{t("hero.play")}</a>
-            <a href="/cv/oscar-valdes-cv-en.pdf" download>{t("hero.cv")}</a>
+            <a class="button button-primary" href="#play">
+                {t("hero.play")}
+            </a>
+            <a class="button" href="/cv/oscar-valdes-cv-en.pdf" download>
+                {t("hero.cv")}
+            </a>
         </div>
     </div>
     <div class="hero-photo" role="img" aria-label={t("hero.photoAlt")}></div>
@@ -23,40 +30,118 @@ const t = useTranslations(lang);
 
 <style>
     .hero {
-    display: grid;
-    grid-template-areas:
-        "text"
-        "photo";
-    gap: var(--space-2xl);
-    padding-block: var(--space-3xl);
-}
-
-.hero-text { grid-area: text; }
-
-.hero-photo {
-    grid-area: photo;
-    width: 100%;
-    max-width: 20rem;
-    justify-self: center;
-    aspect-ratio: 4 / 5;
-    background-color: var(--color-water-deep);
-    border: var(--card-border-width) solid var(--color-ink);
-    border-radius: var(--card-corner-radius);
-    box-shadow: var(--card-shadow-offset) var(--card-shadow-offset) 0 var(--color-ink);
-}
-
-h1 {
-    font-size: var(--text-display);
-    line-height: 1;
-    letter-spacing: -0.02em;
-}
-
-@media (min-width: 48rem) {
-    .hero {
-        grid-template-columns: 1.2fr 1fr;
-        grid-template-areas: "text photo";
-        align-items: center;
+        display: grid;
+        grid-template-areas:
+            "text"
+            "photo";
+        gap: var(--space-2xl);
+        padding-block: var(--space-3xl);
     }
-}
 
+    .hero-text {
+        grid-area: text;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-lg);
+    }
+
+    .hero-text > * {
+        margin: 0;
+    }
+
+    .hero-role {
+        font-family: var(--font-jetbrains-mono);
+        font-size: var(--text-sm);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-accent);
+    }
+
+    h1 {
+        font-size: var(--text-display);
+        line-height: 1;
+        letter-spacing: -0.02em;
+        isolation: isolate;
+    }
+
+    .highlight {
+        padding-inline: var(--space-sm);
+        border-radius: var(--control-corner-radius);
+        background-color: var(--color-water);
+        box-decoration-break: clone;
+        position: relative;
+        z-index: -1;
+    }
+
+    .hero-intro {
+        max-width: 34ch;
+        font-size: var(--text-lg);
+        line-height: 1.55;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-md);
+    }
+
+    .hero-photo {
+        grid-area: photo;
+        width: 100%;
+        max-width: 20rem;
+        justify-self: center;
+        aspect-ratio: 4 / 5;
+        background-color: var(--color-water-deep);
+        border: var(--card-border-width) solid var(--color-ink);
+        border-radius: var(--card-corner-radius);
+        box-shadow: var(--card-shadow-offset) var(--card-shadow-offset) 0
+            var(--color-ink);
+    }
+
+    @media (min-width: 48rem) {
+        .hero {
+            grid-template-columns: 1.2fr 1fr;
+            grid-template-areas: "text photo";
+            align-items: center;
+        }
+
+        .hero-photo {
+            max-width: 26rem;
+        }
+    }
+
+    .button {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0 var(--space-lg);
+        border: var(--control-border-width) solid var(--color-ink);
+        border-radius: var(--control-corner-radius);
+        box-shadow: var(--button-shadow-offset) var(--button-shadow-offset) 0
+            var(--color-ink);
+        background-color: var(--color-surface);
+        color: var(--color-ink);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .button-primary {
+        background-color: var(--color-mint);
+    }
+
+    @media (hover: hover) {
+        .button:hover {
+            transform: translate(1px, 1px);
+            box-shadow: 2px 2px 0 var(--color-ink);
+        }
+    }
+
+    .button:active {
+        transform: translate(
+            var(--button-shadow-offset),
+            var(--button-shadow-offset)
+        );
+        box-shadow: none;
+    }
 </style>

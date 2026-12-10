@@ -7,8 +7,9 @@ const en = {
     "meta.description": "Portfolio of Oscar Valdés, a frontend developer who builds interactive things.",
     "lang.label": "Language",
     "play.title": "You can play!",
-    "hero.role": "Frontend developer · Zapopan, Mexico",
-    "hero.title": "I design and build interactive things.",
+    "hero.role": "Frontend developer · Zapopan,\u00A0Mexico", // No break space
+    "hero.title": "I design and build interactive",
+    "hero.titleEnd": "things.",
     "hero.intro": "I am a computer scientist passionate about creating seamless experiences, accessibility and beautiful, memorable and functional interfaces.",
     "hero.play": "Play Minesweeper",
     "hero.cv": "Download CV",
@@ -24,8 +25,9 @@ const es: Record<keyof typeof en, string> = {
     "meta.description": "Portafolio de Oscar Valdés, un desarrollador frontend que construye cosas interactivas.",
     "lang.label": "Idioma",
     "play.title": "¡Puedes jugar!",
-    "hero.role": "Desarrollador frontend · Zapopan, México",
-    "hero.title": "Diseño y construyo cosas interactivas.",
+    "hero.role": "Desarrollador frontend · Zapopan,\u00A0México", // No break space
+    "hero.title": "Diseño y construyo cosas",
+    "hero.titleEnd": "interactivas.",
     "hero.intro": "Soy ingeniero en tecnologías computacionales, apasionado por crear experiencias fluidas, la accesibilidad y las interfaces bellas, memorables  y funcionales.",
     "hero.play": "Juega al Buscaminas",
     "hero.cv": "Descargar CV",
